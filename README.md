@@ -1,68 +1,165 @@
-# 10 proyectos de EDA univariante con datasets reales de R
-
-**Bootcamp Data Analyst · Consolidación individual · NOIR, análisis univariante y gráficos**
-
-Repositorios de actividades **sin resolver**. Cada proyecto reproduce la estructura de la *Guía Didáctica de Proyectos Integradores Python* adjunta: objetivo orientado a decisión, reto por etapas, checklist, entregable individual, pistas escalonadas y control de versiones.
-
-## Qué cambia respecto a la guía de Python puro
-
-La guía de referencia estaba dirigida al módulo 0 y restringía el uso de librerías externas. **Estos 10 retos son una adaptación a la etapa posterior de estadística exploratoria**: se permite Python, pandas, NumPy y Matplotlib, pero **no se sugieren métodos de programación ni se facilita código de solución**. No se exige la regla original de crear tres funciones: la prioridad es formular, clasificar, analizar, graficar e interpretar.
-
-## Catálogo de proyectos
-
-| Nº | Proyecto | Dataset de R | Nivel | Filas | Enlaces originales |
-|:--:|---|---|---|---:|---|
-| 01 | [Control de calidad en un vivero](01_iris_vivero/UNIDAD_DIDACTICA.md) | `datasets::iris` | Inicial | 150 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/datasets/iris.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/datasets/iris.html) |
-| 02 | [Ficha de consumo de vehículos](02_mtcars_automocion/UNIDAD_DIDACTICA.md) | `datasets::mtcars` | Inicial | 32 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/datasets/mtcars.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/datasets/mtcars.html) |
-| 03 | [Gestión de esperas en un parque natural](03_faithful_turismo/UNIDAD_DIDACTICA.md) | `datasets::faithful` | Inicial | 272 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/datasets/faithful.html) |
-| 04 | [Catálogo de eficiencia de automóviles](04_mpg_flotas/UNIDAD_DIDACTICA.md) | `ggplot2::mpg` | Inicial / intermedio | 234 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/mpg.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/mpg.html) |
-| 05 | [Auditoría de mediciones de campo](05_penguins_campo/UNIDAD_DIDACTICA.md) | `palmerpenguins::penguins` | Intermedio | 344 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/palmerpenguins/penguins.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/palmerpenguins/penguins.html) |
-| 06 | [Hábitos de sueño de mamíferos](06_msleep_zoologia/UNIDAD_DIDACTICA.md) | `ggplot2::msleep` | Intermedio | 83 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/msleep.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/msleep.html) |
-| 07 | [Radiografía de condados y servicios](07_midwest_territorios/UNIDAD_DIDACTICA.md) | `ggplot2::midwest` | Intermedio / alto | 437 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/midwest.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/midwest.html) |
-| 08 | [Panel descriptivo de indicadores macroeconómicos](08_economics_indicadores/UNIDAD_DIDACTICA.md) | `ggplot2::economics` | Intermedio | 574 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/economics.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/economics.html) |
-| 09 | [Auditoría de catálogo de diamantes](09_diamonds_catalogo/UNIDAD_DIDACTICA.md) | `ggplot2::diamonds` | Intermedio / alto | 53,940 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/diamonds.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/diamonds.html) |
-| 10 | [Panel exploratorio del mercado inmobiliario](10_txhousing_inmobiliaria/UNIDAD_DIDACTICA.md) | `ggplot2::txhousing` | Alto | 8,602 | [CSV](https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/txhousing.csv) · [Ficha](https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/txhousing.html) |
-
-Cada carpeta incluye un CSV **local** para trabajar sin conexión, un notebook vacío con preguntas y una plantilla de informe.
-
-## Estructura de cada proyecto
-
-```text
-NN_nombre/
-├── CHECKLIST_INICIAL.md      # Verificación antes de comenzar
-├── UNIDAD_DIDACTICA.md       # Objetivo, tareas, gráficos y entregables
-├── PISTAS.md                 # 3 pistas por cada una de 8 etapas
-├── notebook_eda.ipynb        # Cuaderno sin ejecutar y sin resolver
-├── INFORME_ENTREGA.md        # Plantilla que completa el alumnado
-└── datos/
-    └── datos.csv            # Datos reales, copia local
+::: {align="center"}
+Proyecto 02
+Ficha de consumo de vehículos
+Análisis exploratorio de datos · Python
+Una mirada descriptiva al rendimiento, el peso y las características
+mecánicas de distintos vehículos.
+:::
+---
+01 · El proyecto
+Este proyecto desarrolla un análisis exploratorio de un conjunto de
+datos de vehículos basado en `mtcars`. A través de Python se estudian
+variables relacionadas con el rendimiento de combustible, el peso y
+diferentes características mecánicas y de equipamiento.
+> **Objetivo**
+>
+> ¿Cómo se distribuye el rendimiento de combustible y qué diferencias
+> existen entre medidas y códigos de equipamiento?
+El trabajo tiene un enfoque descriptivo: busca identificar patrones y
+resumir la información disponible, no emitir recomendaciones de compra
+sin contexto adicional.
+02 · Qué encontrarás
+---
+Archivo                             Descripción
+---
+`notebook_eda.ipynb`                Notebook principal con el análisis,
+los cálculos, las visualizaciones y
+las interpretaciones.
+`datos/datos.csv`                   Conjunto de datos utilizado en el
+análisis.
+`CHECKLIST_INICIAL.md`              Lista de comprobación inicial del
+ejercicio.
+`UNIDAD_DIDACTICA.md`               Material didáctico de referencia.
+`PISTAS.md`                         Pistas y orientaciones para
+desarrollar la actividad.
+03 · Herramientas
+Tecnología       Uso en el proyecto
+---
+Python       Lenguaje utilizado para desarrollar el análisis.
+pandas       Carga, inspección y manipulación de los datos.
+NumPy        Operaciones y apoyo al análisis numérico.
+Matplotlib   Representación gráfica de los resultados.
+04 · Puesta en marcha
+Requisitos
+Necesitas Python y un entorno compatible con notebooks, como Jupyter
+Notebook, JupyterLab o Visual Studio Code.
+Instalación
+Instala las bibliotecas utilizadas desde una terminal:
+``` bash
+pip install pandas numpy matplotlib
 ```
+Ejecución
+Descarga o clona el repositorio manteniendo su estructura de
+carpetas.
+Abre `notebook_eda.ipynb` en tu entorno de trabajo.
+Ejecuta las celdas en orden.
+> **Importante:** el notebook carga los datos desde `datos/datos.csv`.
+> Mantén esa ruta relativa y la estructura de carpetas para evitar
+> errores de lectura.
+05 · Recorrido del análisis
+El notebook se organiza en ocho etapas que llevan desde la definición
+del problema hasta la interpretación de los resultados.
+---
+                   Etapa                   Contenido
+---
+                   **01**                  **Problema y unidad de
+                                           observación** · Identificación
+                                           de la unidad analizada y del
+                                           posible destinatario de la
+                                           ficha.
 
-## Cómo utilizarlo
+                   **02**                  **Inspección y calidad** ·
+                                           Revisión de variables,
+                                           unidades, valores ausentes,
+                                           duplicados y estadísticas
+                                           descriptivas.
 
-1. Elige un proyecto según el nivel; se pueden asignar distintos proyectos a cada alumno.
-2. Lee el checklist y la ficha de procedencia del dataset.
-3. Completa las ocho etapas del notebook por tu cuenta; no hay código de arranque resuelto.
-4. Consulta **solo la primera pista** de una etapa cuando te bloquees; las otras pistas profundizan sin revelar la solución.
-5. Documenta decisiones de limpieza, resultados descriptivos, gráficos y conclusiones.
-6. Guarda avances con commits progresivos y comparte la entrega en tu propia rama o repositorio.
+                   **03**                  **Escalas NOIR** ·
+                                           Clasificación de las variables
+                                           en nominales, ordinales, de
+                                           intervalo y de razón.
 
-## Competencias comunes
+                   **04**                  **Análisis de categorías** ·
+                                           Estudio de las transmisiones
+                                           automáticas y manuales
+                                           mediante frecuencias y un
+                                           gráfico circular.
 
-- **NOIR:** nominal, ordinal, intervalo y razón; se clasifica por el significado de la variable, no por ser texto o número.
-- **EDA univariante:** calidad, ausencias, frecuencias, tendencia central, rango, cuartiles, dispersión, singularidades.
-- **Gráficos:** barras, histogramas, caja y bigotes; línea para series de una sola magnitud en el tiempo.
-- **Juicio analítico:** interpretación con unidades, denominadores, límites de representatividad y decisión de negocio.
-- **Git:** avances frecuentes y README reproducible.
+                   **05**                  **Tendencia central** ·
+                                           Cálculo e interpretación de la
+                                           media y la mediana de `mpg` y
+                                           `wt`.
 
-> **Importante:** no todos los datasets contienen las cuatro escalas. No se debe fabricar una variable ordinal o de intervalo para completar NOIR. Si se deriva una categoría ordenada, debe registrarse que no es el atributo original.
+                   **06**                  **Dispersión y
+                                           singularidades** · Análisis
+                                           del rango, la varianza, la
+                                           desviación típica y el rango
+                                           intercuartílico;
+                                           identificación de posibles
+                                           valores atípicos.
 
-## Material adicional
+                   **07**                  **Gráficos univariantes** ·
+                                           Representación de cilindros,
+                                           rendimiento de combustible y
+                                           peso mediante distintos
+                                           gráficos.
 
-- [Marco competencial y evaluación](00_guia_general/RUBRICA_Y_COMPETENCIAS.md)
-- [NOIR: guía sin respuestas](00_guia_general/GUIA_NOIR.md)
-- [Itinerario docente y asignación individual](00_guia_general/ITINERARIO_DOCENTE.md)
-- [Procedencia, versiones y advertencias](00_guia_general/FUENTES_Y_LICENCIAS.md)
-- [Modelo de entregas y Git](00_guia_general/ENTREGA_Y_GIT.md)
-
-**Estado:** repositorio Git local inicializado con commit inicial. No está publicado en GitHub ni vinculado a un remoto; el docente puede subirlo a su cuenta.
+                   **08**                  **Conclusión de negocio** ·
+                                           Síntesis de los hallazgos y de
+                                           las limitaciones de los datos
+                                           para tomar decisiones de
+                                           compra.
+---
+06 · Diccionario de variables
+El conjunto de datos contiene doce variables. Esta tabla resume qué
+representa cada una.
+---
+Variable                            Descripción
+---
+`name`                              Nombre o modelo del vehículo.
+`mpg`                               Rendimiento de combustible, en
+millas por galón.
+`cyl`                               Número de cilindros del motor.
+`disp`                              Cilindrada del motor, en pulgadas
+cúbicas.
+`hp`                                Potencia del motor, en caballos de
+fuerza.
+`drat`                              Relación de transmisión del eje
+trasero.
+`wt`                                Peso del vehículo, en miles de
+libras.
+`qsec`                              Tiempo empleado en recorrer un
+cuarto de milla, en segundos.
+`vs`                                Tipo de motor: 0 para motor en V y
+1 para motor recto.
+`am`                                Tipo de transmisión: 0 automática y
+1 manual.
+`gear`                              Número de marchas.
+`carb`                              Número de carburadores.
+07 · Visualizaciones
+A lo largo del análisis se utilizan gráficos para facilitar la lectura
+de los datos:
+Gráfico de barras: frecuencia de vehículos según el número de
+cilindros.
+Histograma: distribución del rendimiento de combustible (`mpg`).
+Diagrama de caja (boxplot): distribución del peso (`wt`).
+Gráfico circular: proporción de transmisiones automáticas y
+manuales.
+08 · Alcance y limitaciones
+Este trabajo ofrece una descripción de la muestra disponible. La
+ausencia de valores nulos o de registros duplicados en el archivo no
+garantiza que los datos representen a todos los vehículos ni al mercado
+actual.
+Los resultados tampoco son suficientes, por sí solos, para recomendar
+una compra. Para ello haría falta incorporar información como:
+Precio y kilometraje.
+Estado mecánico.
+Costes de mantenimiento.
+Uso previsto del vehículo y necesidades del conductor.
+Por último, las diferencias y relaciones observadas en el análisis deben
+interpretarse con cautela: una asociación entre variables no demuestra
+necesariamente una relación causal.
+---
+::: {align="center"}
+Proyecto de análisis exploratorio de datos
+:::subirlo a su cuenta.
